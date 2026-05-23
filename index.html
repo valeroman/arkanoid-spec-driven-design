@@ -200,11 +200,26 @@
       }
     }
 
+    function checkFall() {
+      const { ball, phase } = gameState;
+      if (phase !== 'playing') return;
+      if (ball.y - BALL_R <= CANVAS_H) return;
+
+      gameState.lives -= 1;
+      if (gameState.lives === 0) {
+        gameState.phase = 'lost';
+      } else {
+        gameState.phase = 'waiting';
+        // ball position reset happens in updateBall() on next frame
+      }
+    }
+
     function update() {
       updatePaddle();
       updateBall();
       collidePaddle();
       collideBlocks();
+      checkFall();
     }
 
     function drawPaddle() {

@@ -214,12 +214,20 @@
       }
     }
 
+    function checkWin() {
+      if (gameState.phase !== 'playing') return;
+      if (gameState.blocks.every(b => !b.alive)) {
+        gameState.phase = 'won';
+      }
+    }
+
     function update() {
       updatePaddle();
       updateBall();
       collidePaddle();
       collideBlocks();
       checkFall();
+      checkWin();
     }
 
     function drawPaddle() {

@@ -75,14 +75,43 @@
       };
     }
 
+    // ── Input ──────────────────────────────────────────────────────────────
+    const keys = { ArrowLeft: false, ArrowRight: false };
+    const PADDLE_SPEED = 6;
+
+    document.addEventListener('keydown', e => {
+      if (e.key in keys) keys[e.key] = true;
+    });
+    document.addEventListener('keyup', e => {
+      if (e.key in keys) keys[e.key] = false;
+    });
+
+    canvas.addEventListener('mousemove', e => {
+      const rect = canvas.getBoundingClientRect();
+      const mouseX = e.clientX - rect.left;
+      gameState.paddle.x = Math.max(0, Math.min(CANVAS_W - PADDLE_W, mouseX - PADDLE_W / 2));
+    });
+
     // ── Game loop ──────────────────────────────────────────────────────────
+    function updatePaddle() {
+      const { paddle } = gameState;
+      if (keys.ArrowLeft)  paddle.x -= PADDLE_SPEED;
+      if (keys.ArrowRight) paddle.x += PADDLE_SPEED;
+      paddle.x = Math.max(0, Math.min(CANVAS_W - PADDLE_W, paddle.x));
+    }
+
     function update() {
-      // Steps 2–9 will fill this in
+      updatePaddle();
+    }
+
+    function drawPaddle() {
+      const { paddle } = gameState;
+      drawSprite(ctx, 'paddle', paddle.x, paddle.y, PADDLE_W, PADDLE_H);
     }
 
     function draw() {
       ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
-      // Steps 2–11 will fill this in
+      drawPaddle();
     }
 
     function loop() {

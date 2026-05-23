@@ -170,10 +170,41 @@
       }
     }
 
+    function collideBlocks() {
+      const { ball, blocks, phase } = gameState;
+      if (phase !== 'playing') return;
+
+      for (const block of blocks) {
+        if (!block.alive) continue;
+
+        const overlapX = ball.x + BALL_R > block.x && ball.x - BALL_R < block.x + BLOCK_W;
+        const overlapY = ball.y + BALL_R > block.y && ball.y - BALL_R < block.y + BLOCK_H;
+        if (!overlapX || !overlapY) continue;
+
+        block.alive = false;
+        gameState.score += 10;
+
+        // Smallest penetration axis determines reflection direction
+        const penLeft   = (ball.x + BALL_R) - block.x;
+        const penRight  = (block.x + BLOCK_W) - (ball.x - BALL_R);
+        const penTop    = (ball.y + BALL_R) - block.y;
+        const penBottom = (block.y + BLOCK_H) - (ball.y - BALL_R);
+
+        if (Math.min(penLeft, penRight) < Math.min(penTop, penBottom)) {
+          ball.vx = -ball.vx;
+        } else {
+          ball.vy = -ball.vy;
+        }
+
+        break; // one collision per frame avoids erratic multi-block bounces
+      }
+    }
+
     function update() {
       updatePaddle();
       updateBall();
       collidePaddle();
+      collideBlocks();
     }
 
     function drawPaddle() {

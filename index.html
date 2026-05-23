@@ -186,8 +186,17 @@
       drawSprite(ctx, 'ball', ball.x - BALL_R, ball.y - BALL_R, BALL_R * 2, BALL_R * 2);
     }
 
+    function drawBlocks() {
+      for (const block of gameState.blocks) {
+        if (block.alive) {
+          drawSprite(ctx, `block_${block.color}`, block.x, block.y, BLOCK_W, BLOCK_H);
+        }
+      }
+    }
+
     function draw() {
       ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+      drawBlocks();
       drawPaddle();
       drawBall();
     }

@@ -291,11 +291,21 @@
       }
     }
 
+    function drawHUD() {
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '16px monospace';
+      ctx.fillText(`Score: ${gameState.score}`, 12, 24);
+      ctx.textAlign = 'right';
+      ctx.fillText(`Vidas: ${gameState.lives}`, CANVAS_W - 12, 24);
+    }
+
     function draw() {
       ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
       drawBlocks();
       drawPaddle();
       drawBall();
+      drawHUD();
       drawOverlay();
     }
 

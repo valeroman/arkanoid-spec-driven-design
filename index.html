@@ -92,6 +92,18 @@
       gameState.paddle.x = Math.max(0, Math.min(CANVAS_W - PADDLE_W, mouseX - PADDLE_W / 2));
     });
 
+    function launch() {
+      if (gameState.phase !== 'waiting') return;
+      gameState.phase  = 'playing';
+      gameState.ball.vx = BALL_SPEED * 0.6;
+      gameState.ball.vy = -BALL_SPEED * 0.8;
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === ' ') launch();
+    });
+    canvas.addEventListener('click', launch);
+
     // ── Game loop ──────────────────────────────────────────────────────────
     function updatePaddle() {
       const { paddle } = gameState;
@@ -101,7 +113,14 @@
     }
 
     function updateBall() {
-      const { ball, phase } = gameState;
+      const { ball, paddle, phase } = gameState;
+
+      if (phase === 'waiting') {
+        ball.x = paddle.x + PADDLE_W / 2;
+        ball.y = paddle.y - BALL_R;
+        return;
+      }
+
       if (phase !== 'playing') return;
 
       ball.x += ball.vx;

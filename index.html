@@ -6,7 +6,7 @@
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      background: #111;
+      background: #2a2a2a;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -296,8 +296,12 @@
       ctx.fillStyle = '#ffffff';
       ctx.font = '16px monospace';
       ctx.fillText(`Score: ${gameState.score}`, 12, 24);
-      ctx.textAlign = 'right';
-      ctx.fillText(`Vidas: ${gameState.lives}`, CANVAS_W - 12, 24);
+      const ballSize = 16;
+      const ballSpacing = 4;
+      for (let i = 0; i < gameState.lives; i++) {
+        const x = CANVAS_W - 12 - ballSize - i * (ballSize + ballSpacing);
+        drawSprite(ctx, 'ball', x, 8, ballSize, ballSize);
+      }
     }
 
     function draw() {

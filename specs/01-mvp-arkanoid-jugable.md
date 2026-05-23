@@ -1,6 +1,6 @@
 # Spec 01 — MVP Arkanoid Jugable
 
-- **Estado:** Draft
+- **Estado:** Aprobado
 - **Fecha:** 2026-05-23
 - **Dependencias:** ninguna (primera spec)
 - **Objetivo:** Implementar un juego Arkanoid completo y jugable en un solo `index.html` con canvas, física de bola, paddle controlable por mouse y teclado, bloques destructibles, 3 vidas, puntuación y overlays de victoria/game over.
@@ -10,6 +10,7 @@
 ## Scope
 
 ### Dentro del MVP
+
 - Canvas 800×600 px con game loop usando `requestAnimationFrame`
 - Paddle controlable simultáneamente con mouse y teclas ←/→
 - Bola con física de rebote (paredes, techo, paddle)
@@ -23,6 +24,7 @@
 - Botón "Reiniciar" en el overlay para volver a empezar
 
 ### Fuera del MVP
+
 - Pantalla de inicio
 - Múltiples niveles
 - Power-ups
@@ -38,24 +40,26 @@
 ## Modelo de Datos
 
 ### Constantes
+
 ```js
-CANVAS_W = 800
-CANVAS_H = 600
-COLS = 10
-ROWS = 6
-BLOCK_W = 72        // bloque renderizado (escala sobre los 32px del spritesheet)
-BLOCK_H = 24        // bloque renderizado (escala sobre los 16px del spritesheet)
-BLOCK_GAP = 4       // píxeles entre bloques
-BLOCK_OFFSET_X = 16 // margen izquierdo de la cuadrícula
-BLOCK_OFFSET_Y = 60 // margen superior de la cuadrícula
-BLOCK_COLORS = ['red','hotpink','magenta','cyan','yellow','green'] // una por fila
-PADDLE_W = 162
-PADDLE_H = 14
-BALL_R = 8
-BALL_SPEED = 5
+CANVAS_W = 800;
+CANVAS_H = 600;
+COLS = 10;
+ROWS = 6;
+BLOCK_W = 72; // bloque renderizado (escala sobre los 32px del spritesheet)
+BLOCK_H = 24; // bloque renderizado (escala sobre los 16px del spritesheet)
+BLOCK_GAP = 4; // píxeles entre bloques
+BLOCK_OFFSET_X = 16; // margen izquierdo de la cuadrícula
+BLOCK_OFFSET_Y = 60; // margen superior de la cuadrícula
+BLOCK_COLORS = ["red", "hotpink", "magenta", "cyan", "yellow", "green"]; // una por fila
+PADDLE_W = 162;
+PADDLE_H = 14;
+BALL_R = 8;
+BALL_SPEED = 5;
 ```
 
 ### Estado del juego (`gameState`)
+
 ```js
 {
   phase: 'waiting' | 'playing' | 'won' | 'lost',
@@ -68,6 +72,7 @@ BALL_SPEED = 5
 ```
 
 ### Notas
+
 - `phase: 'waiting'` = bola pegada al paddle, esperando lanzamiento.
 - Al destruir un bloque se marca `alive: false`; simplemente deja de dibujarse y colisionarse.
 - El paddle se posiciona verticalmente fijo a 40 px del borde inferior.
@@ -122,15 +127,15 @@ BALL_SPEED = 5
 
 ## Decisiones Tomadas y Descartadas
 
-| Decisión | Elegido | Descartado | Motivo |
-|---|---|---|---|
-| Pantallas de navegación | Solo overlay de victoria/game over en canvas | Pantalla de inicio separada | Reduce complejidad; el juego arranca directo |
-| Niveles | Un solo nivel fijo | Múltiples niveles | Fuera del alcance del MVP |
-| Controles | Mouse y teclado simultáneos | Solo uno de los dos | Mejor experiencia sin costo extra |
-| Animación de destrucción | Bloque desaparece inmediatamente | Animación de explosión del spritesheet | Suficiente para MVP; el spritesheet tiene los frames listos para un spec futuro |
-| Sonidos | Sin audio | ball-bounce.mp3 y break-sound.mp3 | Fuera del alcance del MVP; assets disponibles para spec futuro |
-| Puntuación | 10 puntos por bloque, sin persistencia | High score guardado en localStorage | Fuera del alcance del MVP |
-| Escala de bloques | 72×24 px renderizados | Tamaño nativo del spritesheet (32×16 px) | Tamaño nativo resulta demasiado pequeño para un canvas 800×600 |
+| Decisión                 | Elegido                                      | Descartado                               | Motivo                                                                          |
+| ------------------------ | -------------------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------- |
+| Pantallas de navegación  | Solo overlay de victoria/game over en canvas | Pantalla de inicio separada              | Reduce complejidad; el juego arranca directo                                    |
+| Niveles                  | Un solo nivel fijo                           | Múltiples niveles                        | Fuera del alcance del MVP                                                       |
+| Controles                | Mouse y teclado simultáneos                  | Solo uno de los dos                      | Mejor experiencia sin costo extra                                               |
+| Animación de destrucción | Bloque desaparece inmediatamente             | Animación de explosión del spritesheet   | Suficiente para MVP; el spritesheet tiene los frames listos para un spec futuro |
+| Sonidos                  | Sin audio                                    | ball-bounce.mp3 y break-sound.mp3        | Fuera del alcance del MVP; assets disponibles para spec futuro                  |
+| Puntuación               | 10 puntos por bloque, sin persistencia       | High score guardado en localStorage      | Fuera del alcance del MVP                                                       |
+| Escala de bloques        | 72×24 px renderizados                        | Tamaño nativo del spritesheet (32×16 px) | Tamaño nativo resulta demasiado pequeño para un canvas 800×600                  |
 
 ---
 

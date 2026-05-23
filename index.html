@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Arkanoid</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #111;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    canvas {
+      display: block;
+      background: #000;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="gameCanvas" width="800" height="600"></canvas>
+
+  <script src="assets/spritesheet.js"></script>
+  <script>
+    // ── Constants ──────────────────────────────────────────────────────────
+    const CANVAS_W      = 800;
+    const CANVAS_H      = 600;
+    const COLS          = 10;
+    const ROWS          = 6;
+    const BLOCK_W       = 72;
+    const BLOCK_H       = 24;
+    const BLOCK_GAP     = 4;
+    const BLOCK_OFFSET_X = 16;
+    const BLOCK_OFFSET_Y = 60;
+    const BLOCK_COLORS  = ['red', 'hotpink', 'magenta', 'cyan', 'yellow', 'green'];
+    const PADDLE_W      = 162;
+    const PADDLE_H      = 14;
+    const BALL_R        = 8;
+    const BALL_SPEED    = 5;
+
+    // ── Canvas ─────────────────────────────────────────────────────────────
+    const canvas = document.getElementById('gameCanvas');
+    const ctx    = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+
+    // ── Game state ─────────────────────────────────────────────────────────
+    let gameState;
+
+    function buildBlocks() {
+      const blocks = [];
+      for (let row = 0; row < ROWS; row++) {
+        for (let col = 0; col < COLS; col++) {
+          blocks.push({
+            x:     BLOCK_OFFSET_X + col * (BLOCK_W + BLOCK_GAP),
+            y:     BLOCK_OFFSET_Y + row * (BLOCK_H + BLOCK_GAP),
+            color: BLOCK_COLORS[row],
+            alive: true,
+          });
+        }
+      }
+      return blocks;
+    }
+
+    function initState() {
+      const paddleX = (CANVAS_W - PADDLE_W) / 2;
+      const paddleY = CANVAS_H - 40 - PADDLE_H;
+      gameState = {
+        phase:  'waiting',
+        lives:  3,
+        score:  0,
+        paddle: { x: paddleX, y: paddleY },
+        ball:   { x: paddleX + PADDLE_W / 2, y: paddleY - BALL_R, vx: 0, vy: 0 },
+        blocks: buildBlocks(),
+      };
+    }
+
+    // ── Game loop ──────────────────────────────────────────────────────────
+    function update() {
+      // Steps 2–9 will fill this in
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+      // Steps 2–11 will fill this in
+    }
+
+    function loop() {
+      update();
+      draw();
+      requestAnimationFrame(loop);
+    }
+
+    // ── Bootstrap ──────────────────────────────────────────────────────────
+    loadSpritesheet(() => {
+      initState();
+      requestAnimationFrame(loop);
+    });
+  </script>
+</body>
+</html>

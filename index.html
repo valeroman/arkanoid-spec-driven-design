@@ -100,8 +100,32 @@
       paddle.x = Math.max(0, Math.min(CANVAS_W - PADDLE_W, paddle.x));
     }
 
+    function updateBall() {
+      const { ball, phase } = gameState;
+      if (phase !== 'playing') return;
+
+      ball.x += ball.vx;
+      ball.y += ball.vy;
+
+      // Bounce off left/right walls
+      if (ball.x - BALL_R < 0) {
+        ball.x  = BALL_R;
+        ball.vx = Math.abs(ball.vx);
+      } else if (ball.x + BALL_R > CANVAS_W) {
+        ball.x  = CANVAS_W - BALL_R;
+        ball.vx = -Math.abs(ball.vx);
+      }
+
+      // Bounce off ceiling
+      if (ball.y - BALL_R < 0) {
+        ball.y  = BALL_R;
+        ball.vy = Math.abs(ball.vy);
+      }
+    }
+
     function update() {
       updatePaddle();
+      updateBall();
     }
 
     function drawPaddle() {
@@ -109,9 +133,15 @@
       drawSprite(ctx, 'paddle', paddle.x, paddle.y, PADDLE_W, PADDLE_H);
     }
 
+    function drawBall() {
+      const { ball } = gameState;
+      drawSprite(ctx, 'ball', ball.x - BALL_R, ball.y - BALL_R, BALL_R * 2, BALL_R * 2);
+    }
+
     function draw() {
       ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
       drawPaddle();
+      drawBall();
     }
 
     function loop() {

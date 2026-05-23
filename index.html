@@ -102,7 +102,21 @@
     document.addEventListener('keydown', e => {
       if (e.key === ' ') launch();
     });
-    canvas.addEventListener('click', launch);
+    canvas.addEventListener('click', e => {
+      const { phase } = gameState;
+      if (phase === 'waiting') { launch(); return; }
+      if (phase === 'won' || phase === 'lost') {
+        const rect = canvas.getBoundingClientRect();
+        const cx = e.clientX - rect.left;
+        const cy = e.clientY - rect.top;
+        if (
+          cx >= restartBtn.x && cx <= restartBtn.x + restartBtn.w &&
+          cy >= restartBtn.y && cy <= restartBtn.y + restartBtn.h
+        ) {
+          initState();
+        }
+      }
+    });
 
     // ── Game loop ──────────────────────────────────────────────────────────
     function updatePaddle() {
@@ -240,6 +254,35 @@
       drawSprite(ctx, 'ball', ball.x - BALL_R, ball.y - BALL_R, BALL_R * 2, BALL_R * 2);
     }
 
+    // Overlay button bounds — updated each frame so click handler can hit-test
+    const restartBtn = { x: 0, y: 0, w: 160, h: 44 };
+
+    function drawOverlay() {
+      const { phase } = gameState;
+      if (phase !== 'won' && phase !== 'lost') return;
+
+      // Dim background
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.55)';
+      ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+
+      // Title
+      ctx.textAlign = 'center';
+      ctx.fillStyle = phase === 'won' ? '#ffe066' : '#ff4444';
+      ctx.font = 'bold 52px monospace';
+      ctx.fillText(phase === 'won' ? '¡Victoria!' : 'Game Over', CANVAS_W / 2, CANVAS_H / 2 - 40);
+
+      // Restart button
+      restartBtn.x = CANVAS_W / 2 - restartBtn.w / 2;
+      restartBtn.y = CANVAS_H / 2 + 10;
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.roundRect(restartBtn.x, restartBtn.y, restartBtn.w, restartBtn.h, 8);
+      ctx.fill();
+      ctx.fillStyle = '#111111';
+      ctx.font = 'bold 20px monospace';
+      ctx.fillText('Reiniciar', CANVAS_W / 2, restartBtn.y + 29);
+    }
+
     function drawBlocks() {
       for (const block of gameState.blocks) {
         if (block.alive) {
@@ -253,6 +296,7 @@
       drawBlocks();
       drawPaddle();
       drawBall();
+      drawOverlay();
     }
 
     function loop() {

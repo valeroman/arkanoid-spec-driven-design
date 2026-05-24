@@ -172,7 +172,7 @@
     canvas.addEventListener('click', e => {
       const { phase } = gameState;
       if (phase === 'waiting') { launch(); return; }
-      if (phase === 'won' || phase === 'lost') {
+      if (phase === 'completed' || phase === 'lost') {
         const rect = canvas.getBoundingClientRect();
         const cx = e.clientX - rect.left;
         const cy = e.clientY - rect.top;
@@ -299,8 +299,19 @@
 
     function checkWin() {
       if (gameState.phase !== 'playing') return;
-      if (gameState.blocks.every(b => !b.alive)) {
-        gameState.phase = 'won';
+      if (!gameState.blocks.every(b => !b.alive)) return;
+
+      if (gameState.currentLevel < 5) {
+        gameState.currentLevel++;
+        gameState.blocks = buildBlocksFromLayout(LEVELS[gameState.currentLevel - 1].layout);
+        gameState.ball = {
+          x: gameState.paddle.x + PADDLE_W / 2,
+          y: gameState.paddle.y - BALL_R,
+          vx: 0, vy: 0,
+        };
+        gameState.phase = 'waiting';
+      } else {
+        gameState.phase = 'completed';
       }
     }
 
@@ -328,22 +339,31 @@
     const restartBtn = { x: 0, y: 0, w: 160, h: 44 };
 
     function drawOverlay() {
-      const { phase } = gameState;
-      if (phase !== 'won' && phase !== 'lost') return;
+      const { phase, score } = gameState;
+      if (phase !== 'completed' && phase !== 'lost') return;
 
       // Dim background
       ctx.fillStyle = 'rgba(0, 0, 0, 0.55)';
       ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
 
-      // Title
       ctx.textAlign = 'center';
-      ctx.fillStyle = phase === 'won' ? '#ffe066' : '#ff4444';
-      ctx.font = 'bold 52px monospace';
-      ctx.fillText(phase === 'won' ? '¡Victoria!' : 'Game Over', CANVAS_W / 2, CANVAS_H / 2 - 40);
+
+      if (phase === 'completed') {
+        ctx.fillStyle = '#ffe066';
+        ctx.font = 'bold 48px monospace';
+        ctx.fillText('¡Completaste el juego!', CANVAS_W / 2, CANVAS_H / 2 - 60);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '24px monospace';
+        ctx.fillText(`Score final: ${score}`, CANVAS_W / 2, CANVAS_H / 2 - 16);
+      } else {
+        ctx.fillStyle = '#ff4444';
+        ctx.font = 'bold 52px monospace';
+        ctx.fillText('Game Over', CANVAS_W / 2, CANVAS_H / 2 - 40);
+      }
 
       // Restart button
       restartBtn.x = CANVAS_W / 2 - restartBtn.w / 2;
-      restartBtn.y = CANVAS_H / 2 + 10;
+      restartBtn.y = CANVAS_H / 2 + 20;
       ctx.fillStyle = '#ffffff';
       ctx.beginPath();
       ctx.roundRect(restartBtn.x, restartBtn.y, restartBtn.w, restartBtn.h, 8);

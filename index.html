@@ -197,6 +197,7 @@
         if (!overlapX || !overlapY) continue;
 
         block.alive = false;
+        gameState.explosions.push({ x: block.x, y: block.y, color: block.color, startedAt: performance.now() });
         gameState.score += 10;
 
         // Smallest penetration axis determines reflection direction

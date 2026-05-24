@@ -42,6 +42,18 @@
     const ctx    = canvas.getContext('2d');
     ctx.imageSmoothingEnabled = false;
 
+    // ── Audio ──────────────────────────────────────────────────────────────
+    const soundState = { volume: 0.5, muted: false };
+    const sfxBounce  = new Audio('assets/sounds/ball-bounce.mp3');
+    const sfxBreak   = new Audio('assets/sounds/break-sound.mp3');
+
+    function playSound(sfx) {
+      if (soundState.muted) return;
+      const s = sfx.cloneNode();
+      s.volume = soundState.volume;
+      s.play().catch(() => {});
+    }
+
     // ── Game state ─────────────────────────────────────────────────────────
     let gameState;
 
@@ -229,6 +241,7 @@
         }
 
         ball.y = paddle.y - BALL_R;
+        playSound(sfxBounce);
       }
     }
 
@@ -244,6 +257,7 @@
         if (!overlapX || !overlapY) continue;
 
         block.alive = false;
+        playSound(sfxBreak);
         gameState.explosions.push({ x: block.x, y: block.y, color: block.color, startedAt: performance.now() });
         gameState.score += 10;
 

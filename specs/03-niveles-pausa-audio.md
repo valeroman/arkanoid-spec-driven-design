@@ -1,6 +1,6 @@
 # Spec 03 — Niveles, Pausa y Audio
 
-- **Estado:** Aprobado
+- **Estado:** Implementado
 - **Fecha:** 2026-05-23
 - **Dependencias:** Spec 01 (MVP Arkanoid jugable), Spec 02 (animación explosión)
 - **Objetivo:** Implementar 5 niveles con layouts únicos y velocidad progresiva, pausa con selector de nivel, y audio (rebote en paddle + destrucción de bloque) con control de volumen y mute.

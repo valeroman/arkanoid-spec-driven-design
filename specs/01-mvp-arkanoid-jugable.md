@@ -1,6 +1,6 @@
 # Spec 01 — MVP Arkanoid Jugable
 
-- **Estado:** Aprobado
+- **Estado:** Implementado
 - **Fecha:** 2026-05-23
 - **Dependencias:** ninguna (primera spec)
 - **Objetivo:** Implementar un juego Arkanoid completo y jugable en un solo `index.html` con canvas, física de bola, paddle controlable por mouse y teclado, bloques destructibles, 3 vidas, puntuación y overlays de victoria/game over.

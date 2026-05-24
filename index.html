@@ -107,20 +107,40 @@
       gameState.ball.vy = -speed * 0.8;
     }
 
+    function togglePause() {
+      const { phase } = gameState;
+      if (phase === 'playing' || phase === 'waiting') {
+        gameState.prevPhase = phase;
+        gameState.phase = 'paused';
+      } else if (phase === 'paused') {
+        gameState.phase = gameState.prevPhase;
+        gameState.prevPhase = null;
+      }
+    }
+
     document.addEventListener('keydown', e => {
       if (e.key === ' ') launch();
+      if (e.key === 'Escape' || e.key === 'p' || e.key === 'P') togglePause();
     });
     canvas.addEventListener('click', e => {
       const { phase } = gameState;
+      const rect = canvas.getBoundingClientRect();
+      const cx = e.clientX - rect.left;
+      const cy = e.clientY - rect.top;
+
       if (phase === 'waiting') { launch(); return; }
+
+      if (phase === 'paused') {
+        if (cx >= resumeBtn.x && cx <= resumeBtn.x + resumeBtn.w &&
+            cy >= resumeBtn.y && cy <= resumeBtn.y + resumeBtn.h) {
+          togglePause();
+        }
+        return;
+      }
+
       if (phase === 'completed' || phase === 'lost') {
-        const rect = canvas.getBoundingClientRect();
-        const cx = e.clientX - rect.left;
-        const cy = e.clientY - rect.top;
-        if (
-          cx >= restartBtn.x && cx <= restartBtn.x + restartBtn.w &&
-          cy >= restartBtn.y && cy <= restartBtn.y + restartBtn.h
-        ) {
+        if (cx >= restartBtn.x && cx <= restartBtn.x + restartBtn.w &&
+            cy >= restartBtn.y && cy <= restartBtn.y + restartBtn.h) {
           initState();
         }
       }
@@ -257,6 +277,7 @@
     }
 
     function update() {
+      if (gameState.phase === 'paused') return;
       gameState.explosions = gameState.explosions.filter(e => performance.now() - e.startedAt < 600);
       updatePaddle();
       updateBall();
@@ -278,6 +299,7 @@
 
     // Overlay button bounds — updated each frame so click handler can hit-test
     const restartBtn = { x: 0, y: 0, w: 160, h: 44 };
+    const resumeBtn  = { x: 0, y: 0, w: 160, h: 44 };
 
     function drawOverlay() {
       const { phase, score } = gameState;
@@ -343,6 +365,28 @@
       }
     }
 
+    function drawPauseOverlay() {
+      if (gameState.phase !== 'paused') return;
+
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.55)';
+      ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 52px monospace';
+      ctx.fillText('PAUSA', CANVAS_W / 2, CANVAS_H / 2 - 80);
+
+      resumeBtn.x = CANVAS_W / 2 - resumeBtn.w / 2;
+      resumeBtn.y = CANVAS_H / 2 - 22;
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.roundRect(resumeBtn.x, resumeBtn.y, resumeBtn.w, resumeBtn.h, 8);
+      ctx.fill();
+      ctx.fillStyle = '#111111';
+      ctx.font = 'bold 20px monospace';
+      ctx.fillText('Reanudar', CANVAS_W / 2, resumeBtn.y + 29);
+    }
+
     function draw() {
       ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
       drawBlocks();
@@ -351,6 +395,7 @@
       drawBall();
       drawHUD();
       drawOverlay();
+      drawPauseOverlay();
     }
 
     function loop() {

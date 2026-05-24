@@ -45,6 +45,18 @@
     // ── Game state ─────────────────────────────────────────────────────────
     let gameState;
 
+    function loadLevel(n) {
+      gameState.currentLevel = n;
+      gameState.blocks = buildBlocksFromLayout(LEVELS[n - 1].layout);
+      gameState.ball = {
+        x: gameState.paddle.x + PADDLE_W / 2,
+        y: gameState.paddle.y - BALL_R,
+        vx: 0, vy: 0,
+      };
+      gameState.phase    = 'waiting';
+      gameState.prevPhase = null;
+    }
+
     function buildBlocksFromLayout(layout) {
       const blocks = [];
       for (let row = 0; row < layout.length; row++) {
@@ -131,6 +143,13 @@
       if (phase === 'waiting') { launch(); return; }
 
       if (phase === 'paused') {
+        for (let i = 0; i < levelBtns.length; i++) {
+          const btn = levelBtns[i];
+          if (cx >= btn.x && cx <= btn.x + btn.w && cy >= btn.y && cy <= btn.y + btn.h) {
+            loadLevel(i + 1);
+            return;
+          }
+        }
         if (cx >= resumeBtn.x && cx <= resumeBtn.x + resumeBtn.w &&
             cy >= resumeBtn.y && cy <= resumeBtn.y + resumeBtn.h) {
           togglePause();
@@ -300,6 +319,7 @@
     // Overlay button bounds — updated each frame so click handler can hit-test
     const restartBtn = { x: 0, y: 0, w: 160, h: 44 };
     const resumeBtn  = { x: 0, y: 0, w: 160, h: 44 };
+    const levelBtns  = Array.from({ length: 5 }, () => ({ x: 0, y: 0, w: 52, h: 40 }));
 
     function drawOverlay() {
       const { phase, score } = gameState;
@@ -374,10 +394,38 @@
       ctx.textAlign = 'center';
       ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 52px monospace';
-      ctx.fillText('PAUSA', CANVAS_W / 2, CANVAS_H / 2 - 80);
+      ctx.fillText('PAUSA', CANVAS_W / 2, CANVAS_H / 2 - 110);
 
+      // Level selector label
+      ctx.font = '14px monospace';
+      ctx.fillStyle = '#aaaaaa';
+      ctx.fillText('Selecciona nivel', CANVAS_W / 2, CANVAS_H / 2 - 55);
+
+      // Level buttons 1–5
+      const btnW = 52, btnH = 40, btnGap = 8;
+      const totalW = 5 * btnW + 4 * btnGap;
+      const startX = (CANVAS_W - totalW) / 2;
+      const startY = CANVAS_H / 2 - 44;
+
+      for (let i = 0; i < 5; i++) {
+        const btn = levelBtns[i];
+        btn.x = startX + i * (btnW + btnGap);
+        btn.y = startY;
+
+        const isActive = (i + 1) === gameState.currentLevel;
+        ctx.fillStyle = isActive ? '#ffe066' : '#333333';
+        ctx.beginPath();
+        ctx.roundRect(btn.x, btn.y, btn.w, btn.h, 6);
+        ctx.fill();
+
+        ctx.fillStyle = isActive ? '#111111' : '#ffffff';
+        ctx.font = 'bold 18px monospace';
+        ctx.fillText(String(i + 1), btn.x + btnW / 2, btn.y + 26);
+      }
+
+      // Resume button
       resumeBtn.x = CANVAS_W / 2 - resumeBtn.w / 2;
-      resumeBtn.y = CANVAS_H / 2 - 22;
+      resumeBtn.y = CANVAS_H / 2 + 30;
       ctx.fillStyle = '#ffffff';
       ctx.beginPath();
       ctx.roundRect(resumeBtn.x, resumeBtn.y, resumeBtn.w, resumeBtn.h, 8);

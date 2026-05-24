@@ -154,11 +154,16 @@
       gameState.paddle.x = Math.max(0, Math.min(CANVAS_W - PADDLE_W, mouseX - PADDLE_W / 2));
     });
 
+    function currentSpeed() {
+      return BALL_SPEED * LEVELS[gameState.currentLevel - 1].speedMultiplier;
+    }
+
     function launch() {
       if (gameState.phase !== 'waiting') return;
+      const speed = currentSpeed();
       gameState.phase  = 'playing';
-      gameState.ball.vx = BALL_SPEED * 0.6;
-      gameState.ball.vy = -BALL_SPEED * 0.8;
+      gameState.ball.vx = speed * 0.6;
+      gameState.ball.vy = -speed * 0.8;
     }
 
     document.addEventListener('keydown', e => {
@@ -230,16 +235,17 @@
         ball.x <= paddle.x + PADDLE_W
       ) {
         // -1 (left edge) → +1 (right edge), drives exit angle
+        const speed  = currentSpeed();
         const hitPos = (ball.x - (paddle.x + PADDLE_W / 2)) / (PADDLE_W / 2);
         const angle  = hitPos * (Math.PI / 3); // max ±60° from vertical
-        ball.vx = BALL_SPEED * Math.sin(angle);
-        ball.vy = -BALL_SPEED * Math.cos(angle);
+        ball.vx = speed * Math.sin(angle);
+        ball.vy = -speed * Math.cos(angle);
 
         // Minimum vy so the ball never bounces horizontally forever (risk #2)
-        const MIN_VY = BALL_SPEED * 0.3;
+        const MIN_VY = speed * 0.3;
         if (Math.abs(ball.vy) < MIN_VY) {
           ball.vy = -MIN_VY;
-          ball.vx = Math.sign(ball.vx || 1) * Math.sqrt(BALL_SPEED ** 2 - MIN_VY ** 2);
+          ball.vx = Math.sign(ball.vx || 1) * Math.sqrt(speed ** 2 - MIN_VY ** 2);
         }
 
         ball.y = paddle.y - BALL_R;

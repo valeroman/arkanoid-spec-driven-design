@@ -22,9 +22,10 @@
     }
     #audioControls {
       position: absolute;
-      bottom: 10px;
-      right: 10px;
-      display: flex;
+      top: 390px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: none;
       align-items: center;
       gap: 8px;
     }
@@ -69,7 +70,7 @@
     const BLOCK_GAP      = 4;
     const BLOCK_OFFSET_X = 16;
     const BLOCK_OFFSET_Y = 60;
-    const PADDLE_W       = 162;
+    const PADDLE_W       = 81;
     const PADDLE_H       = 14;
     const BALL_R         = 8;
     const BALL_SPEED     = 5;
@@ -500,6 +501,7 @@
       drawHUD();
       drawOverlay();
       drawPauseOverlay();
+      audioControlsEl.style.display = gameState.phase === 'paused' ? 'flex' : 'none';
     }
 
     function loop() {
@@ -509,8 +511,9 @@
     }
 
     // ── Audio controls ─────────────────────────────────────────────────────
-    const muteBtn      = document.getElementById('muteBtn');
-    const volumeSlider = document.getElementById('volumeSlider');
+    const muteBtn          = document.getElementById('muteBtn');
+    const volumeSlider     = document.getElementById('volumeSlider');
+    const audioControlsEl  = document.getElementById('audioControls');
 
     muteBtn.addEventListener('click', () => {
       soundState.muted = !soundState.muted;

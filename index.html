@@ -238,6 +238,7 @@
     }
 
     function update() {
+      gameState.explosions = gameState.explosions.filter(e => performance.now() - e.startedAt < 600);
       updatePaddle();
       updateBall();
       collidePaddle();

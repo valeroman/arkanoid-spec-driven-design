@@ -1,6 +1,6 @@
 # Spec 02 — Animación de Explosión al Destruir Bloques
 
-- **Estado:** Aprobado
+- **Estado:** Implementado
 - **Fecha:** 2026-05-23
 - **Dependencias:** Spec 01 (MVP Arkanoid jugable, aprobado)
 - **Objetivo:** Reproducir la animación de explosión del spritesheet en la posición de cada bloque destruido, permitiendo múltiples explosiones simultáneas, sin alterar la lógica de colisiones existente.
@@ -113,14 +113,14 @@ Las explosiones con `frameIndex >= 4` se eliminan del array antes de dibujar.
 
 ## Criterios de Aceptación
 
-- [ ] Al destruir un bloque, aparece una animación de explosión del color correspondiente en su posición exacta.
-- [ ] La animación muestra los 4 frames de `EXPLOSION_FRAMES[color]` en orden, 150 ms por frame.
-- [ ] La animación desaparece completamente a los 600 ms de iniciarse.
-- [ ] Si la bola destruye varios bloques en el mismo frame o en frames consecutivos, todas las explosiones se reproducen en paralelo sin interferirse.
-- [ ] El bloque destruido deja de ser colisionable en el mismo frame en que se inicia la animación (comportamiento actual no regresado).
-- [ ] Las explosiones siguen reproduciéndose aunque `phase` cambie a `won` o `lost` durante la animación.
-- [ ] Al reiniciar el juego, `explosions` queda vacío y no hay animaciones residuales.
-- [ ] No hay errores en consola relacionados con frames fuera de rango de `EXPLOSION_FRAMES`.
+- [x] Al destruir un bloque, aparece una animación de explosión del color correspondiente en su posición exacta.
+- [x] La animación muestra los 4 frames de `EXPLOSION_FRAMES[color]` en orden, 150 ms por frame.
+- [x] La animación desaparece completamente a los 600 ms de iniciarse.
+- [x] Si la bola destruye varios bloques en el mismo frame o en frames consecutivos, todas las explosiones se reproducen en paralelo sin interferirse.
+- [x] El bloque destruido deja de ser colisionable en el mismo frame en que se inicia la animación (comportamiento actual no regresado).
+- [x] Las explosiones siguen reproduciéndose aunque `phase` cambie a `won` o `lost` durante la animación.
+- [x] Al reiniciar el juego, `explosions` queda vacío y no hay animaciones residuales.
+- [x] No hay errores en consola relacionados con frames fuera de rango de `EXPLOSION_FRAMES`.
 
 ---
 

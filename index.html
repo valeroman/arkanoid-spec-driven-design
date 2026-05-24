@@ -294,6 +294,14 @@
       }
     }
 
+    function drawExplosions() {
+      for (const e of gameState.explosions) {
+        const frameIndex = Math.floor((performance.now() - e.startedAt) / 150);
+        const frame = EXPLOSION_FRAMES[e.color][frameIndex];
+        if (frame) drawFrame(ctx, frame, e.x, e.y, 72, 24);
+      }
+    }
+
     function drawHUD() {
       ctx.textAlign = 'left';
       ctx.fillStyle = '#ffffff';
@@ -310,6 +318,7 @@
     function draw() {
       ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
       drawBlocks();
+      drawExplosions();
       drawPaddle();
       drawBall();
       drawHUD();

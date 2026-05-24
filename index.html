@@ -71,7 +71,8 @@
         score:  0,
         paddle: { x: paddleX, y: paddleY },
         ball:   { x: paddleX + PADDLE_W / 2, y: paddleY - BALL_R, vx: 0, vy: 0 },
-        blocks: buildBlocks(),
+        blocks:     buildBlocks(),
+        explosions: [],
       };
     }
 

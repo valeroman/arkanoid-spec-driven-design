@@ -373,10 +373,15 @@
     }
 
     function drawHUD() {
-      ctx.textAlign = 'left';
       ctx.fillStyle = '#ffffff';
       ctx.font = '16px monospace';
+
+      ctx.textAlign = 'left';
       ctx.fillText(`Score: ${gameState.score}`, 12, 24);
+
+      ctx.textAlign = 'center';
+      ctx.fillText(`Nivel ${gameState.currentLevel}`, CANVAS_W / 2, 24);
+
       const ballSize = 16;
       const ballSpacing = 4;
       for (let i = 0; i < gameState.lives; i++) {
